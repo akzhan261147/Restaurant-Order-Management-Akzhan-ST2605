@@ -17,6 +17,30 @@ public class Restaurant {
     public void addOrder(Order order) {
         orders.add(order);
     }
+    public MenuItem searchMenuItem(String itemName) {
+        for (MenuItem item:menu) {
+            if (item.getName().equalsIgnoreCase(itemName)) {
+                return item;
+            }
+        }
+        return null;
+    }
+    public ArrayList<MenuItem> filterMenuByCategory(String category) {
+        ArrayList<MenuItem> filteredItems = new ArrayList<>();
+        for (MenuItem item:menu) {
+            if (item.getCategory().equalsIgnoreCase(category)) {
+                filteredItems.add(item);
+            }
+        }
+        return filteredItems;
+    }
+    public ArrayList<MenuItem> sortMenuByPrice() {
+        ArrayList<MenuItem> sortedMenu = new ArrayList<>(menu);
+        sortedMenu.sort((item1, item2) ->
+                Double.compare(item1.getPrice(), item2.getPrice())
+        );
+        return sortedMenu;
+    }
     public String getName() {
         return name;
     }
